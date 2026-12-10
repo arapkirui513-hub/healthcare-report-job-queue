@@ -2,6 +2,10 @@
 
 A FastAPI + Inngest background job system for asynchronous biomedical equipment maintenance reports.
 
+> **Status:** Locally verified with the Inngest Dev Server · synthetic maintenance data (200-record SQLite fixture) · no public deployment
+>
+> **Builds on:** [biomedical-report-generator](https://github.com/arapkirui513-hub/biomedical-report-generator), the synchronous Query → Render → Store → Serve pipeline this project runs as durable background jobs. **Write-up:** [case study](https://kevin-kirui.vercel.app/work/maintenance-reporting-pipeline).
+
 The project demonstrates the durable background-job pattern:
 
 **Accept fast -> work in the background -> report status**
