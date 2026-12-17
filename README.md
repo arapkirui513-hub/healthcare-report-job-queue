@@ -1,5 +1,7 @@
 # Healthcare Report Job Queue
 
+[![CI](https://github.com/arapkirui513-hub/healthcare-report-job-queue/actions/workflows/ci.yml/badge.svg)](https://github.com/arapkirui513-hub/healthcare-report-job-queue/actions/workflows/ci.yml)
+
 A FastAPI + Inngest background job system for asynchronous biomedical equipment maintenance reports.
 
 > **Status:** Locally verified with the Inngest Dev Server · synthetic maintenance data (200-record SQLite fixture) · no public deployment
@@ -119,6 +121,24 @@ Open the Inngest dashboard:
 ```text
 http://localhost:8288
 ```
+
+## Unit tests
+
+The unit tests run without the FastAPI server, the Inngest Dev Server or a browser. Events are captured instead of sent, Inngest steps run through the SDK's mocked trigger (sleeps are skipped), and PDF rendering is stubbed.
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+They cover:
+
+- **API:** topic validation (400), `202 Accepted` with a pending report, one `report/requested` event per request, status lookup and `404`
+- **Background job:** a pending report is built and marked done; a done report returns its stored result without rebuilding; a failed report is not retried; the failure handler marks reports failed; heartbeat counts by status; the idempotency, retry and concurrency settings
+- **Report queries:** totals, rounded average confidence, top-5 equipment, urgency in severity order, newest-first detail rows, and the committed 200-row fixture's urgency counts adding up to the total
+- **Rendering:** HTML sections and confidence formatting, and `generate_report` writing to `reports/<report_id>.pdf`
+
+CI runs them on every push to `main` and every pull request. `test_idempotency.py` and `test_concurrency.py` in the repository root are manual integration scripts: they need the server and the Inngest Dev Server running, so they are not part of the unit test run.
 
 ## API endpoints
 
