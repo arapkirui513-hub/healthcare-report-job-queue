@@ -1,5 +1,8 @@
-fastapi
-uvicorn
-inngest
-python-dotenv
-playwright
+# Direct dependencies, pinned to the versions the unit tests pass with
+# (Python 3.12 and 3.13, December 2026). Upgrade deliberately: bump a
+# version here, run `python -m pytest`, and let CI confirm.
+fastapi==0.168.1
+uvicorn==0.58.0
+inngest==0.5.20
+python-dotenv==1.2.4
+playwright==1.66.0
