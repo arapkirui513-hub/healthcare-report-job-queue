@@ -370,19 +370,19 @@ The `make-report` failure handler is triggered by `inngest/function.failed` and 
 
 The Inngest dashboard shows the parent `make-report` execution with `build-report` running three total attempts: the initial attempt plus two retries, followed by terminal failure.
 
-![Stage 3 retry trace](stage-3-retry-trace.png)
+![Stage 3 retry trace](docs/screenshots/stage-3-retry-trace.png)
 
-![Failure retry regression](21-failure-retry-regression.png)
+![Failure retry regression](docs/screenshots/21-failure-retry-regression.png)
 
 The separate failure-handler run is retained as supporting evidence:
 
-![Stage 3 failure handler](stage-3-failure-handler.png)
+![Stage 3 failure handler](docs/screenshots/stage-3-failure-handler.png)
 
 ### Stage 4 - cron heartbeat
 
 The Inngest dashboard shows the heartbeat firing on the `* * * * *` schedule and returning report counts.
 
-![Stage 4 heartbeat](stage-4-cron-heartbeat.png)
+![Stage 4 heartbeat](docs/screenshots/stage-4-cron-heartbeat.png)
 
 Example observed output:
 
@@ -420,7 +420,7 @@ restart-proof
 
 The extended total duration reflects the application restart during the workflow.
 
-![Durable restart verification](19-durable-restart.png)
+![Durable restart verification](docs/screenshots/19-durable-restart.png)
 
 This verifies that completed Inngest steps are preserved across an application restart and that the workflow can resume from its checkpoint.
 
@@ -436,9 +436,9 @@ Five `report/requested` events were submitted concurrently. All five requests re
 
 The Inngest Development Server showed the five corresponding `make-report` executions. The function configuration confirms a maximum concurrency of 2 for the function.
 
-![Concurrency execution evidence](18-concurrency-queue.png)
+![Concurrency execution evidence](docs/screenshots/18-concurrency-queue.png)
 
-![Concurrency configuration](20-concurrency-config.png)
+![Concurrency configuration](docs/screenshots/20-concurrency-config.png)
 
 A queue should be allowed to slow down when work is expensive or downstream capacity is limited, so jobs wait safely instead of overwhelming the service or causing failures.
 
